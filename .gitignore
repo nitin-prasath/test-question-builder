@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+out/
+research.md
+.DS_Store

@@ -1,0 +1,4 @@
+{"title":"Test Quiz","questions":[
+{"type":"mcq","stem":"Which keyword defines a class in Python?","options":["def","class","object","struct"],"answer":1,"explanation":"class defines classes.","sources":["https://docs.python.org"]},
+{"type":"tf","stem":"Lists are mutable in Python.","answer":true,"explanation":"Yes.","sources":["https://docs.python.org"]},
+{"type":"short","stem":"Name the built-in to get length.","answer":"len","accept":["len()"],"explanation":"len.","sources":["https://docs.python.org"]}]}
