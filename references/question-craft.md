@@ -18,7 +18,7 @@ Test each distractor: would a student with partial knowledge pick it? Can you sa
 ## Feedback
 Write one explanation per question covering: why the right answer is right, the misconception behind each wrong option, and one sentence of the underlying principle.
 
-## Length balance (15/15/70)
+## Length balance
 Compare visible character counts of the four options. Classify where the correct option falls (shortest, longest, middle). Across the set aim for about 15% shortest, 15% longest, 70% middle. Fix by lengthening a short distractor with a real qualifier or trimming a wordy correct option. Never pad with filler.
 
 ## Position balance

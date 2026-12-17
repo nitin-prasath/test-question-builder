@@ -62,7 +62,7 @@ Each question is a record with a stem, options, the correct answer, an explanati
 - Self-contained stems. No "according to the lecture", no "as shown above". Code or data goes inside the question.
 - No "all of the above" or "none of the above".
 - Absolute words ("always", "never") and hedge words ("sometimes", "may") must not appear only on the correct or only on the wrong options.
-- **15/15/70 length rule.** Students learn to pick the longest answer. The correct option should be the shortest in about 15% of questions, the longest in about 15%, and in the middle in the other 70%.
+- **Length-balance rule.** Students learn to pick the longest answer. The correct option should be the shortest in about 15% of questions, the longest in about 15%, and in the middle in the other 70%.
 - Correct answers spread evenly across A to D.
 - Inspired, never copied. Stems and options are the skill's own wording.
 
@@ -146,10 +146,6 @@ examples/sample-questions.json
 ## Special cases it handles
 
 Health, legal and financial topics (tests established facts, notes that application depends on the situation), contested topics (asks about positions, not one "right" opinion), math and science (answers computed in code, distractors from typical error paths), review mode (audit and improve questions you paste in), and large banks of 50+ questions (written and audited in batches).
-
-## Credits
-
-The question-quality rules (answer-length balancing, self-contained stems, distractor strategies) are adapted from the MIT-licensed [moodle-mcq](https://github.com/danielcregg/moodle-mcq) by Daniel Cregg. See `LICENSE`.
 
 ## Contributing
 

@@ -55,7 +55,7 @@ Rules (full detail in references/question-craft.md):
 - Distractors are real misconceptions, near-misses, outdated practices or right-idea-wrong-detail. No joke options, no unrelated domains.
 - Parallel grammar and similar specificity across options. Hedge words ("sometimes", "may") and absolutes ("always", "never") must not appear only on the correct or only on the wrong answers.
 - Vary the correct position so A, B, C and D each hold roughly 25%.
-- **Length balance (15/15/70):** the correct option should be the shortest in about 15% of questions, the longest in about 15%, and in the middle for the rest. Adjust by editing distractors or trimming the answer, never by moving the answer.
+- **Length balance:** the correct option should be the shortest in about 15% of questions, the longest in about 15%, and in the middle for the rest. Adjust by editing distractors or trimming the answer, never by moving the answer.
 - Avoid pure trivia (exact dates, statistics) unless the topic is trivia. Prefer why/how/apply.
 - Use the same terminology a student would meet in the field.
 - Do not make questions answer each other.
@@ -67,7 +67,7 @@ Write the questions to `questions.json` in the schema below and run:
 python3 scripts/qtool.py audit questions.json
 ```
 
-It checks option count, answer-position spread, 15/15/70 length balance, banned phrases (lecture references, "all of the above"), duplicate stems, absolutes/hedges skew, and missing sources or explanations. Fix every error, and fix warnings unless there is a reason not to. Re-run until clean.
+It checks option count, answer-position spread, length balance, banned phrases (lecture references, "all of the above"), duplicate stems, absolutes/hedges skew, and missing sources or explanations. Fix every error, and fix warnings unless there is a reason not to. Re-run until clean.
 
 ### 6. Verify
 Spot-check at least a third of the questions against their sources by re-reading the cited page for the exact fact. Any question whose answer you cannot re-confirm is rewritten or removed. For code, run it.
@@ -119,6 +119,6 @@ Deliver the test (student copy), the answer key with explanations, and a sources
 - Every question has an explanation and at least one verified source
 - No copied wording from any source
 - No lecture or slide references, no "all/none of the above"
-- Answer positions balanced; 15/15/70 length rule met within one question
+- Answer positions balanced; length rule met within one question
 - Difficulty matches the request (references/difficulty.md)
 - Audit script reports no errors
