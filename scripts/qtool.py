@@ -2,7 +2,7 @@
 """Audit and export test questions.
 
   qtool.py audit questions.json
-  qtool.py export questions.json --format md|gift|csv [--out DIR]
+  qtool.py export questions.json --format md|csv [--out DIR]
 """
 import argparse, csv, json, re, sys
 from collections import Counter
@@ -121,10 +121,6 @@ def audit(path):
     return 1 if errors else 0
 
 
-def gift_esc(s):
-    return re.sub(r"([~=#{}:])", r"\\\1", s).replace("\n", "\\n")
-
-
 def export(path, fmt, outdir):
     data, qs = load(path)
     out = Path(outdir)
@@ -161,26 +157,6 @@ def export(path, fmt, outdir):
         (out / f"{slug}_test.md").write_text("\n".join(test), encoding="utf-8")
         (out / f"{slug}_answer_key.md").write_text("\n".join(key), encoding="utf-8")
         print("wrote", out / f"{slug}_test.md", out / f"{slug}_answer_key.md")
-    elif fmt == "gift":
-        lines = [f"$CATEGORY: {title}", ""]
-        for i, q in enumerate(qs, 1):
-            name = f"Q{i:02d}_{re.sub(r'[^A-Za-z0-9]+', '_', q.get('subtopic', 'Question'))[:30]}"
-            fb = gift_esc(q.get("explanation", ""))
-            t = q.get("type", "mcq")
-            if t == "mcq":
-                lines.append(f"::{name}::{gift_esc(q['stem'])}{{")
-                for j, o in enumerate(q["options"]):
-                    lines.append(f"{'=' if j == q['answer'] else '~'}{gift_esc(o)}")
-                lines.append(f"####{fb}")
-                lines.append("}")
-            elif t == "tf":
-                lines.append(f"::{name}::{gift_esc(q['stem'])}{{{'TRUE' if q['answer'] else 'FALSE'}####{fb}}}")
-            else:
-                accepted = [q["answer"]] + q.get("accept", [])
-                lines.append(f"::{name}::{gift_esc(q['stem'])}{{" + " ".join("=" + gift_esc(a) for a in accepted) + "}")
-            lines.append("")
-        (out / f"{slug}.gift").write_text("\n".join(lines), encoding="utf-8")
-        print("wrote", out / f"{slug}.gift")
     elif fmt == "csv":
         with open(out / f"{slug}_flashcards.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
@@ -205,7 +181,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     sp = p.add_subparsers(dest="cmd", required=True)
     a = sp.add_parser("audit"); a.add_argument("file")
-    e = sp.add_parser("export"); e.add_argument("file"); e.add_argument("--format", required=True, choices=["md", "gift", "csv"]); e.add_argument("--out", default="out")
+    e = sp.add_parser("export"); e.add_argument("file"); e.add_argument("--format", required=True, choices=["md", "csv"]); e.add_argument("--out", default="out")
     args = p.parse_args()
     if args.cmd == "audit":
         sys.exit(audit(args.file))

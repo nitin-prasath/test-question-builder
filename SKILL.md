@@ -7,7 +7,7 @@ description: Research a topic on the web and write original, high-quality test q
 
 Turn any topic into a set of good test questions. Research what the topic really covers, study how good questions on it are written, then write your own original questions with plausible wrong answers, explanations and sources.
 
-This is a framework for question quality (adapted from a Moodle MCQ skill) driven by web research instead of lecture slides.
+This is a framework for question quality driven by web research instead of lecture slides.
 
 ## Non-negotiable principles
 
@@ -22,7 +22,7 @@ This is a framework for question quality (adapted from a Moodle MCQ skill) drive
 - Number of questions (default 15)
 - Difficulty: easy / standard / challenging (default standard)
 - Type mix (default: mostly 4-option MCQ, a few true/false and short answer)
-- Format wanted (default: a readable test plus answer key; also offer GIFT for Moodle or CSV for flashcards)
+- Format wanted (default: a readable test plus answer key; also offer CSV for flashcards)
 - Any course material or syllabus the person attached. Treat it as the scope; the web fills gaps and sharpens distractors.
 
 If the request is clear, start without asking.
@@ -75,7 +75,6 @@ Spot-check at least a third of the questions against their sources by re-reading
 ### 7. Export and deliver
 ```
 python3 scripts/qtool.py export questions.json --format md     # test + answer key
-python3 scripts/qtool.py export questions.json --format gift   # Moodle import
 python3 scripts/qtool.py export questions.json --format csv    # flashcards (Quizlet/Anki)
 ```
 Deliver the test (student copy), the answer key with explanations, and a sources list. Send files with SendUserFile. Mention the difficulty you aimed for and anything that was thin on sources.

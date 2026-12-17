@@ -4,7 +4,7 @@ An open-source skill for Claude Code that researches any topic on the web and wr
 
 > make me a 15-question test on photosynthesis, challenging
 
-You get a printable test, an answer key that explains why every wrong option is wrong, a source list, and optional exports for Moodle (GIFT) and flashcards (CSV).
+You get a printable test, an answer key that explains why every wrong option is wrong, a source list, and an optional flashcard export (CSV).
 
 ## Why this exists
 
@@ -29,7 +29,6 @@ Needs: Claude Code with web search, and Python 3 (standard library only, no pack
 |--------|------|
 | Student test | `<title>_test.md` |
 | Answer key with explanations and sources | `<title>_answer_key.md` |
-| Moodle import | `<title>.gift` |
 | Flashcards (Quizlet / Anki import) | `<title>_flashcards.csv` |
 
 Question types: 4-option multiple choice, true/false, short answer. Difficulty: easy (about 85-95% expected class average), standard (75-85%), challenging (60-75%).
@@ -103,7 +102,6 @@ It re-reads the cited page for at least a third of the questions and confirms th
 
 ```bash
 python3 scripts/qtool.py export questions.json --format md     # test + answer key
-python3 scripts/qtool.py export questions.json --format gift   # Moodle: Question bank > Import > GIFT
 python3 scripts/qtool.py export questions.json --format csv    # flashcards
 ```
 
@@ -151,11 +149,11 @@ Health, legal and financial topics (tests established facts, notes that applicat
 
 ## Credits
 
-The question-quality rules (answer-length balancing, self-contained stems, distractor strategies, GIFT export) are adapted from [moodle-mcq](https://github.com/danielcregg/moodle-mcq) by Daniel Cregg, MIT licensed. This project replaces its lecture-slide input with web research, adds sourcing and verification, true/false and short-answer types, and a standalone audit script.
+The question-quality rules (answer-length balancing, self-contained stems, distractor strategies) are adapted from the MIT-licensed [moodle-mcq](https://github.com/danielcregg/moodle-mcq) by Daniel Cregg. See `LICENSE`.
 
 ## Contributing
 
-Issues and pull requests are welcome. Good first contributions: more export formats (Kahoot, Google Forms, Canvas QTI), more audit checks, better difficulty calibration.
+Issues and pull requests are welcome. Good first contributions: more export formats (Kahoot, Google Forms, Quizlet), more audit checks, better difficulty calibration.
 
 ## License
 
